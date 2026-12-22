@@ -39,16 +39,16 @@ for mf in plugins/*/plugin.json; do
   (cd "$dir" && zip -qr "$OLDPWD/dist/${zip_name}" .)
   echo "[pack] ${zip_name}"
 
-  # ── Release：tag = <id>-v<version>；同版本重跑 = 替换资产 ──
-  tag="${id}-v${ver}"
+  # ── 单一固定 Release 当货架文件柜（tag: market）：Releases 页只有一条，所有插件版本共存其资产列表 ──
+  tag="market"
   if gh release view "$tag" -R "$REPO" >/dev/null 2>&1; then
     gh release upload "$tag" "dist/${zip_name}" -R "$REPO" --clobber
   else
     gh release create "$tag" "dist/${zip_name}" -R "$REPO" --target "$GITHUB_SHA" \
-      --title "${name} ${ver}" --notes "${name} ${ver} 打包产物（CI 自动上传）"
+      --title "插件货架 · 全部安装包" --notes "所有插件所有版本的 zip 安装包自动汇聚于此（CI 维护）。"
   fi
 
-  url="https://github.com/${REPO}/releases/download/${tag}/${zip_name}"
+  url="https://github.com/${REPO}/releases/download/market/${zip_name}"
 
   # 类型面：mcp=工具型(tool)，ui=界面型(view)，可并存
   types=""
@@ -56,8 +56,8 @@ for mf in plugins/*/plugin.json; do
   if jq -e '.ui != null' "$mf" >/dev/null; then types="${types:+$types,}view"; fi
   types_json=$(jq -nc --arg t "$types" '$t | split(",")')
 
-  # 下载量：GitHub Release 资产自带计数（CI 时点快照，市场页再拉 releases API 实时刷新）
-  downloads=$(gh api "repos/${REPO}/releases/tags/${tag}" --jq '[.assets[0].download_count][0]' 2>/dev/null || echo 0)
+  # 下载量：market Release 里同名资产的自带计数（CI 时点快照，市场页再拉 releases API 实时刷新）
+  downloads=$(gh api "repos/${REPO}/releases/tags/market" --jq ".assets[] | select(.name == \"${zip_name}\") | .download_count" 2>/dev/null || echo 0)
 
   jq -n --arg id "$id" --arg name "$name" --arg ver "$ver" --arg desc "$desc" --arg author "$author" --arg url "$url" --argjson types "$types_json" --argjson dl "${downloads:-0}" \
     '{id:$id, name:$name, version:$ver, description:$desc, author:$author, downloadUrl:$url, types:$types, downloads:$dl}' >> /tmp/entries.ndjson
