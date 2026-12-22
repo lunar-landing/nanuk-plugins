@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:10:36Z",
+  "updatedAt": "2026-12-22T13:19:35Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -7,7 +7,11 @@
       "version": "0.1.0",
       "description": "界面型外部插件示例：整栏视图 + 读取本地模块清单",
       "author": "nanuk-test",
-      "downloadUrl": "https://github.com/lunar-landing/nanuk-plugins/releases/download/hello-view-v0.1.0/hello-view-0.1.0.zip"
+      "downloadUrl": "https://github.com/lunar-landing/nanuk-plugins/releases/download/market/hello-view-0.1.0.zip",
+      "types": [
+        "view"
+      ],
+      "downloads": 0
     }
   ]
 }
