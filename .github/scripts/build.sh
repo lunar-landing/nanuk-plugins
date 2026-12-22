@@ -49,8 +49,18 @@ for mf in plugins/*/plugin.json; do
   fi
 
   url="https://github.com/${REPO}/releases/download/${tag}/${zip_name}"
-  jq -n --arg id "$id" --arg name "$name" --arg ver "$ver" --arg desc "$desc" --arg author "$author" --arg url "$url" \
-    '{id:$id, name:$name, version:$ver, description:$desc, author:$author, downloadUrl:$url}' >> /tmp/entries.ndjson
+
+  # 类型面：mcp=工具型(tool)，ui=界面型(view)，可并存
+  types=""
+  if jq -e '.mcp != null' "$mf" >/dev/null; then types="tool"; fi
+  if jq -e '.ui != null' "$mf" >/dev/null; then types="${types:+$types,}view"; fi
+  types_json=$(jq -nc --arg t "$types" '$t | split(",")')
+
+  # 下载量：GitHub Release 资产自带计数（CI 时点快照，市场页再拉 releases API 实时刷新）
+  downloads=$(gh api "repos/${REPO}/releases/tags/${tag}" --jq '[.assets[0].download_count][0]' 2>/dev/null || echo 0)
+
+  jq -n --arg id "$id" --arg name "$name" --arg ver "$ver" --arg desc "$desc" --arg author "$author" --arg url "$url" --argjson types "$types_json" --argjson dl "${downloads:-0}" \
+    '{id:$id, name:$name, version:$ver, description:$desc, author:$author, downloadUrl:$url, types:$types, downloads:$dl}' >> /tmp/entries.ndjson
 done
 
 # ── 重生成 index.json（市场页与插件中心的数据源）──
