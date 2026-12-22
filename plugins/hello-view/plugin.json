@@ -1,0 +1,9 @@
+{
+  "id": "hello-view",
+  "name": "Hello 面板",
+  "version": "0.1.0",
+  "description": "界面型外部插件示例：整栏视图 + 读取本地模块清单",
+  "author": "nanuk-test",
+  "type": "view",
+  "ui": { "entry": "index.html", "icon": "puzzle", "label": "Hello", "order": 10 }
+}

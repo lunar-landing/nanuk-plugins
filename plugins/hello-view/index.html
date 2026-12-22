@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Hello 面板</title>
+<style>
+  /* 使用 Nanuk 官方主题变量（宿主注入，日夜两态自动切换）；fallback 为深色值 */
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       font-family:'Inter','Noto Sans SC',sans-serif;background:var(--bg,#0d0f16);color:var(--text,#e6ebf2)}
+  .card{max-width:520px;padding:36px 40px;border:1px solid var(--border,#2b3039);border-radius:14px;background:var(--card,#14161c)}
+  h1{font-size:20px;margin:0 0 8px}
+  p{color:var(--sub,#8b94a3);font-size:13px;line-height:1.8;margin:0 0 14px}
+  code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent,#8fb3d9)}
+  ul{margin:0;padding-left:18px;color:var(--text,#b7c1cd);font-size:12.5px;line-height:2}
+  .theme-note{margin-top:14px;font-size:12px;color:var(--muted,#4f566b)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello，我是外部界面插件</h1>
+    <p>这个页面来自插件包（<code>~/.nanuk/plugins/hello-view/index.html</code>），
+       由 Nanuk 伺服并承载在整栏视图里。同源加载——可以直接调本地 API：</p>
+    <ul id="mods"><li>读取中…</li></ul>
+    <p style="margin-top:14px">试试在插件管理页停用我：导航入口与这个页面会即时消失。</p>
+    <p class="theme-note">本页样式使用官方主题变量（var(--bg) 等）。适配路径：设置 → 个性化 → 外观开关切换日间/夜间，再回到插件页查看——装载即跟随宿主主题。</p>
+  </div>
+  <script>
+    fetch('/api/modules').then(r => r.json()).then(d => {
+      document.getElementById('mods').innerHTML = d.modules.map(m => `<li>${m.id} — ${m.enabled ? '运行中' : '已停用'}</li>`).join('');
+    }).catch(() => { document.getElementById('mods').innerHTML = '<li>API 调用失败</li>' });
+  </script>
+</body>
+</html>
