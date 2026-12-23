@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T10:28:50.456Z",
+  "updatedAt": "2026-12-23T10:34:20.076Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -8,7 +8,7 @@
       "author": "nanuk-test",
       "description": "界面型外部插件示例：整栏视图 + 读取本地模块清单",
       "version": "0.1.0",
-      "downloadUrl": "https://github.com/lunar-landing/nanuk-plugins/releases/download/market/plugin-hello-view-0.1.0.zip",
+      "downloadUrl": "https://github.com/lunar-landing/nanuk-resources/releases/download/market/plugin-hello-view-0.1.0.zip",
       "sha256": "c62cfe657119c89acd8de9c36378e091bc804404c3bc3827cd6fe8a6083b339c",
       "downloads": 0,
       "types": [
@@ -23,12 +23,12 @@
       "author": "zihualiu1997",
       "description": "A bespectacled desk-worker otter mascot in a blue shirt, animated for Codex task states.",
       "version": "1.0.0",
-      "downloadUrl": "https://github.com/lunar-landing/nanuk-plugins/releases/download/market/pet-desk-otter-1.0.0.zip",
+      "downloadUrl": "https://github.com/lunar-landing/nanuk-resources/releases/download/market/pet-desk-otter-1.0.0.zip",
       "sha256": "ce65b5ebf0b4be849668233cb6a0996706cc82e055a9c11823c0597bcb26b53c",
       "downloads": 0,
       "license": "MIT",
       "source": "https://github.com/legeling/awesome-codex-pet/tree/14a05d3e525cd5ee0fc70ada5db524829959114a/pets/desk-otter--zihualiu1997",
-      "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-plugins/main/pets/desk-otter/idle.webp"
+      "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/pets/desk-otter/idle.webp"
     },
     {
       "id": "diandian",
@@ -36,12 +36,12 @@
       "author": "LLLucasXU",
       "description": "A calm tabby-and-white cat companion with a sleepy face and gentle curled-up poses.",
       "version": "1.0.0",
-      "downloadUrl": "https://github.com/lunar-landing/nanuk-plugins/releases/download/market/pet-diandian-1.0.0.zip",
+      "downloadUrl": "https://github.com/lunar-landing/nanuk-resources/releases/download/market/pet-diandian-1.0.0.zip",
       "sha256": "c65f74d984a80a956044d213c551b1ea149dcf25df084fe87e5cb45982fefe63",
       "downloads": 0,
       "license": "MIT",
       "source": "https://github.com/legeling/awesome-codex-pet/tree/14a05d3e525cd5ee0fc70ada5db524829959114a/pets/diandian--lllucasxu",
-      "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-plugins/main/pets/diandian/idle.webp"
+      "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/pets/diandian/idle.webp"
     }
   ]
 }
