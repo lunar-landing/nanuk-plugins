@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T12:52:21.226Z",
+  "updatedAt": "2026-12-23T13:08:38.383Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -21,8 +21,8 @@
         "打开面板时，它会读取本机的模块列表。想知道自动化是否启用，查看 schedules 这一行即可。",
         "面板只显示状态。要启用或停用模块，请前往插件管理页。"
       ],
-      "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/listings/plugins/hello-view/day.webp?v=72f0ad85d0ccb9cc",
-      "nightPreviewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/listings/plugins/hello-view/night.webp?v=da98815883df28db"
+      "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/plugins/hello-view/listing/day.webp?v=72f0ad85d0ccb9cc",
+      "nightPreviewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/plugins/hello-view/listing/night.webp?v=da98815883df28db"
     }
   ],
   "pets": [
