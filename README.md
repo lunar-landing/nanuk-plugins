@@ -30,6 +30,16 @@ plugins/
   hello-view/          # 目录名 = 插件 id
     plugin.json
     index.html
+    listing/           # 投稿人提供的市场展示资料（可选）
+      listing.json
+      day.webp
+      night.webp
+pets/
+  diandian/
+    pet.json
+    idle.webp          # 其他动作文件略
+    listing/
+      listing.json
 index.json             # CI 自动生成，勿手改
 ```
 
@@ -39,7 +49,7 @@ index.json             # CI 自动生成，勿手改
 
 ## 市场展示资料
 
-在 listings/plugins/<id>/ 或 listings/pets/<id>/ 添加 listing.json。参考 [Hello 面板](listings/plugins/hello-view/listing.json)。此目录不进入 ZIP。仅更新介绍或截图无需提高安装包版本。合并后 CI 自动更新索引。
+投稿人可在 `plugins/<id>/listing/` 或 `pets/<id>/listing/` 中添加 `listing.json` 和展示图片，随资源一起提交 PR。参考 [Hello 面板](plugins/hello-view/listing/) 和 [点点猫](pets/diandian/listing/)。CI 会排除资源根目录下的 `listing/`，手动打包也请排除该目录。仅更新介绍或截图无需提高安装包版本。合并后 CI 自动更新索引。
 
 - description 为列表简介，title 和 paragraphs（字符串数组）用于详情说明，usage 为安装后的操作。内容均为纯文本。
 - 插件可用 preview 和 nightPreview 指向同目录日间、夜间图片，caption 说明预览内容。示意图请标注示例数据。文件名用小写字母、数字和连字符，扩展名 png、webp 或 jpg，单张不超过 5 MiB。

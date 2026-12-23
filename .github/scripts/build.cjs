@@ -13,12 +13,13 @@ const valid = s => typeof s === 'string' && /^[a-z0-9-]{1,64}$/.test(s) && !/^(c
 const sha = data => createHash('sha256').update(data).digest('hex')
 fs.mkdirSync('dist',{recursive:true})
 
-function filesIn(dir, prefix='', result=Object.create(null)) {
+function filesIn(dir, {packageRoot=false}={}, prefix='', result=Object.create(null)) {
   for (const name of fs.readdirSync(dir).sort()) {
     const path = dir+'/'+name
     const stat = fs.lstatSync(path)
     assert(!stat.isSymbolicLink() && name !== '__proto__' && !name.includes('\\'),path)
-    if (stat.isDirectory()) filesIn(path,prefix+name+'/',result)
+    if (packageRoot && name === 'listing' && stat.isDirectory()) continue
+    if (stat.isDirectory()) filesIn(path,{},prefix+name+'/',result)
     else result[prefix+name] = fs.readFileSync(path)
   }
   return result
@@ -49,7 +50,7 @@ function checkPlugin(p) {
 }
 // Listing metadata is independent of the immutable release ZIP.
 function addListing(type, row) {
-  const dir = 'listings/' + type + 's/' + row.id
+  const dir = type + 's/' + row.id + '/listing'
   if (!fs.existsSync(dir)) return
   assert(!fs.lstatSync(dir).isSymbolicLink())
   const files = filesIn(dir)
@@ -77,7 +78,7 @@ function addListing(type, row) {
 for (const type of ['plugin','pet']) {
   for (const id of fs.readdirSync(type+'s').sort()) {
     assert(valid(id),id)
-    const files=filesIn(type+'s/'+id)
+    const files=filesIn(type+'s/'+id, {packageRoot:true})
     const p=JSON.parse(files[type+'.json'])
     assert(p.id===id && typeof p.name==='string' && p.name.trim())
     assert(typeof p.version==='string' && /^(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}$/.test(p.version) && p.version.split('.').every(n=>Number(n)<=4294967295))

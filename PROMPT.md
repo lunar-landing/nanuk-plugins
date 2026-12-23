@@ -23,10 +23,11 @@
    - 界面型：自包含的 `index.html`（可使用宿主注入的主题变量，禁止外链不可信脚本）
    - 工具型：实现对应的 MCP 服务端（stdio 可执行命令或 HTTP 端点）
 3. 逐条自检规范；确认 plugin.json 是合法 JSON、`ui.entry` 指向的文件真实存在
+   - 可按仓库 README 在插件根目录的 `listing/` 中准备市场介绍和预览图，随源码提交。安装 ZIP 排除该目录。
 4. 本地实测：把目录复制进 `~/.nanuk/plugins/<id>/`（或打 zip 从插件中心安装），启动 Nanuk 验证：插件出现在工具列表/导航栏，核心功能真实可用；实测通过后删除测试副本
 5. 上架（按环境能力择一路径）：
    - **有 GitHub 凭据（gh CLI 或 git 推送权限）**：fork `lunar-landing/nanuk-resources` → clone → 在 fork 的 `plugins/` 下加入插件目录 → commit（信息格式：`插件：<id> v<version>`）→ push → 向主仓库开 PR，标题「插件：<id> v<version>」，正文含插件说明与下方自查清单逐项勾选
-   - **没有 GitHub 凭据**：把插件目录打成 `<id>-<version>.zip` 交给我，由我人工安装并把目录上传到仓库
+   - **没有 GitHub 凭据**：另附含展示资料的投稿源码，将排除 listing/ 后的插件文件打成 `<id>-<version>.zip` 交给我，由我人工安装并把目录上传到仓库
 
 【自查清单（PR 正文逐项勾选）】
 - [ ] plugin.json 字段完整（id / name / version / description / author，mcp 与 ui 至少一项）

@@ -3,7 +3,7 @@ name: build-index
 on:
   push:
     branches: [main]
-    paths: ['listings/**', 'pets/**', 'plugins/**', '.github/scripts/**', '.github/workflows/build-index.yml']
+    paths: ['pets/**', 'plugins/**', '.github/scripts/**', '.github/workflows/build-index.yml']
   workflow_dispatch:
   # 定时刷新下载量快照（市场页实时拉取被 API 限流时落回此值）
   schedule:
