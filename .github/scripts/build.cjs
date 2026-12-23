@@ -4,7 +4,7 @@ const { execFileSync } = require('node:child_process')
 const { createHash } = require('node:crypto')
 const assert = require('node:assert/strict')
 const { zipSync } = require('fflate')
-const repo = process.env.GITHUB_REPOSITORY || 'lunar-landing/nanuk-plugins'
+const repo = process.env.GITHUB_REPOSITORY || 'lunar-landing/nanuk-resources'
 const publish = process.argv.includes('--publish')
 const gh = (...args) => execFileSync('gh', args, {encoding:'utf8'})
 const index = { schemaVersion:1, updatedAt:new Date().toISOString(), plugins:[], pets:[] }
