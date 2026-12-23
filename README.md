@@ -36,3 +36,11 @@ index.json             # CI 自动生成，勿手改
 ## 版本升级
 
 改插件目录里的 `plugin.json` 的 `version` 后再提 PR 即可，CI 会按新版本号发新 Release。
+
+## 市场展示资料
+
+在 listings/plugins/<id>/ 或 listings/pets/<id>/ 添加 listing.json。参考 [Hello 面板](listings/plugins/hello-view/listing.json)。此目录不进入 ZIP。仅更新介绍或截图无需提高安装包版本。合并后 CI 自动更新索引。
+
+- description 为列表简介，title 和 paragraphs（字符串数组）用于详情说明，usage 为安装后的操作。内容均为纯文本。
+- 插件可用 preview 和 nightPreview 指向同目录日间、夜间图片，caption 说明预览内容。示意图请标注示例数据。文件名用小写字母、数字和连字符，扩展名 png、webp 或 jpg，单张不超过 5 MiB。
+- 宠物预览和动作继续由 pet.json 定义。没有 listing.json 时沿用安装包说明。

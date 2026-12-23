@@ -47,6 +47,33 @@ function checkPlugin(p) {
     assert(m.transport==='stdio' ? m.command : ['streamable-http','http-sse'].includes(m.transport) && m.url)
   }
 }
+// Listing metadata is independent of the immutable release ZIP.
+function addListing(type, row) {
+  const dir = 'listings/' + type + 's/' + row.id
+  if (!fs.existsSync(dir)) return
+  assert(!fs.lstatSync(dir).isSymbolicLink())
+  const files = filesIn(dir)
+  const info = JSON.parse(files['listing.json'])
+  const allowed = ['description', 'title', 'usage', 'caption', 'paragraphs', 'preview', 'nightPreview']
+  assert(Object.keys(info).every(key => allowed.includes(key)), dir)
+  const text = s => typeof s === 'string' && s.trim() && s.length <= 1000
+  for (const key of ['description', 'title', 'usage', 'caption']) {
+    if (key in info) { assert(text(info[key]), dir); row[key] = info[key] }
+  }
+  if ('paragraphs' in info) {
+    assert(Array.isArray(info.paragraphs) && info.paragraphs.length <= 10 && info.paragraphs.every(text))
+    row.paragraphs = info.paragraphs
+  }
+  for (const key of ['preview', 'nightPreview']) {
+    if (!(key in info)) continue
+    const name = info[key]
+    assert(type === 'plugin' && info.preview && /^[a-z0-9-]+\.(png|webp|jpg)$/.test(name), dir)
+    const bytes = files[name]
+    assert(bytes && bytes.length > 0 && bytes.length <= 5 * 1024 * 1024, dir)
+    row[key+'Url'] = 'https://raw.githubusercontent.com/'+repo+'/main/'+dir+'/'+name+'?v='+sha(bytes).slice(0,16)
+  }
+}
+
 for (const type of ['plugin','pet']) {
   for (const id of fs.readdirSync(type+'s').sort()) {
     assert(valid(id),id)
@@ -66,6 +93,7 @@ for (const type of ['plugin','pet']) {
     if(pet) Object.assign(row,{license:p.license,source:p.source,
       previewUrl:'https://raw.githubusercontent.com/'+repo+'/main/pets/'+id+'/'+(p.preview??p.animations.idle)})
     else row.types=[...(p.mcp?['tool']:[]),...(p.ui?['view']:[])]
+    addListing(type, row)
     index[type+'s'].push(row)
     artifacts.push({filename,row})
   }
