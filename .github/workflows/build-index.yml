@@ -1,15 +1,15 @@
 name: build-index
 
-# 插件上架流水线：校验 manifest → 打 zip → 发 Release（tag: <id>-v<version>）→ 重生成 index.json 并回写 main
 on:
   push:
     branches: [main]
-    paths: ['plugins/**', '.github/scripts/**', '.github/workflows/build-index.yml']
+    paths: ['pets/**', 'plugins/**', '.github/scripts/**', '.github/workflows/build-index.yml']
   workflow_dispatch:
   # 定时刷新下载量快照（市场页实时拉取被 API 限流时落回此值）
   schedule:
     - cron: '13 */2 * * *'
 
+concurrency: nanuk-market
 permissions:
   contents: write
 
@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 校验清单 / 打包 / 发 Release / 生成 index
-        run: bash .github/scripts/build.sh
+        run: |
+          npm install --no-save --ignore-scripts fflate@0.8.2
+          node .github/scripts/build.cjs --publish
         env:
           GH_TOKEN: ${{ github.token }}
       - name: 回写 index.json

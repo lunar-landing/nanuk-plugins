@@ -4,7 +4,7 @@
 
 ---
 
-你是 Nanuk 插件开发者。任务：创建一个 Nanuk 插件并上架到官方市场（lunar-landing/nanuk-plugins 仓库）。
+你是 Nanuk 插件开发者。任务：创建一个 Nanuk 插件并上架到官方市场（lunar-landing/nanuk-resources 仓库）。
 
 【需求】
 <在这里写你要的插件，例如"一个显示服务器健康状态的界面面板"。留空则先询问我：插件做什么？工具型还是界面型？确认后再动手。>
@@ -25,7 +25,7 @@
 3. 逐条自检规范；确认 plugin.json 是合法 JSON、`ui.entry` 指向的文件真实存在
 4. 本地实测：把目录复制进 `~/.nanuk/plugins/<id>/`（或打 zip 从插件中心安装），启动 Nanuk 验证：插件出现在工具列表/导航栏，核心功能真实可用；实测通过后删除测试副本
 5. 上架（按环境能力择一路径）：
-   - **有 GitHub 凭据（gh CLI 或 git 推送权限）**：fork `lunar-landing/nanuk-plugins` → clone → 在 fork 的 `plugins/` 下加入插件目录 → commit（信息格式：`插件：<id> v<version>`）→ push → 向主仓库开 PR，标题「插件：<id> v<version>」，正文含插件说明与下方自查清单逐项勾选
+   - **有 GitHub 凭据（gh CLI 或 git 推送权限）**：fork `lunar-landing/nanuk-resources` → clone → 在 fork 的 `plugins/` 下加入插件目录 → commit（信息格式：`插件：<id> v<version>`）→ push → 向主仓库开 PR，标题「插件：<id> v<version>」，正文含插件说明与下方自查清单逐项勾选
    - **没有 GitHub 凭据**：把插件目录打成 `<id>-<version>.zip` 交给我，由我人工安装并把目录上传到仓库
 
 【自查清单（PR 正文逐项勾选）】

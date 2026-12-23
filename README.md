@@ -1,4 +1,10 @@
-# nanuk-plugins · 插件货架
+# Nanuk Resources · 资源市场
+
+宠物包放在 pets/ 下，见 [制作与投稿规范](PETS.md)。插件和宠物共享 index.json 和 market Release，授权以各资源包为准。
+
+本地运行 npm install --no-save --ignore-scripts fflate@0.8.2，然后运行 node .github/scripts/build.cjs 生成 ZIP 和索引。发布同版本的内容不可变，改动后请升级版本。
+
+## 插件
 
 Nanuk 官方插件市场数据源。**仓库即货架**：插件以目录形式进仓库，PR 审核 merge 即上架，CI 自动打包、发 Release、重生成 `index.json`——官网市场页与 Nanuk 插件中心共用这份 index。
 
