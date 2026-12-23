@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T13:08:38.383Z",
+  "updatedAt": "2026-12-23T19:00:21.802Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -10,7 +10,7 @@
       "version": "0.1.0",
       "downloadUrl": "https://github.com/lunar-landing/nanuk-resources/releases/download/market/plugin-hello-view-0.1.0.zip",
       "sha256": "c62cfe657119c89acd8de9c36378e091bc804404c3bc3827cd6fe8a6083b339c",
-      "downloads": 1,
+      "downloads": 6,
       "types": [
         "view"
       ],
@@ -34,7 +34,7 @@
       "version": "1.0.0",
       "downloadUrl": "https://github.com/lunar-landing/nanuk-resources/releases/download/market/pet-desk-otter-1.0.0.zip",
       "sha256": "ce65b5ebf0b4be849668233cb6a0996706cc82e055a9c11823c0597bcb26b53c",
-      "downloads": 3,
+      "downloads": 4,
       "license": "MIT",
       "source": "https://github.com/legeling/awesome-codex-pet/tree/14a05d3e525cd5ee0fc70ada5db524829959114a/pets/desk-otter--zihualiu1997",
       "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/pets/desk-otter/idle.webp"
@@ -47,7 +47,7 @@
       "version": "1.0.0",
       "downloadUrl": "https://github.com/lunar-landing/nanuk-resources/releases/download/market/pet-diandian-1.0.0.zip",
       "sha256": "c65f74d984a80a956044d213c551b1ea149dcf25df084fe87e5cb45982fefe63",
-      "downloads": 3,
+      "downloads": 5,
       "license": "MIT",
       "source": "https://github.com/legeling/awesome-codex-pet/tree/14a05d3e525cd5ee0fc70ada5db524829959114a/pets/diandian--lllucasxu",
       "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/pets/diandian/idle.webp"
