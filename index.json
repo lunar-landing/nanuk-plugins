@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T08:40:00Z",
+  "updatedAt": "2026-12-24T08:45:00Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -57,7 +57,7 @@
     {
       "id": "ink-paper",
       "name": "水墨纸本",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "宣纸、淡墨山水与朱砂强调色",
       "author": "Nanuk Team",
       "license": "CC BY-NC 4.0",
