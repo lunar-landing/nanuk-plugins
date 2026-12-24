@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T10:34:12.9988225Z",
+  "updatedAt": "2026-12-24T11:03:02.1946847Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -57,7 +57,7 @@
     {
       "id": "arctic-meadow",
       "name": "北境绿野",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "手绘动画风的北境草原、远山与夏日云层，采用柔和鼠尾草与米白配色",
       "author": "Nanuk Team",
       "license": "CC BY-NC 4.0",
@@ -69,7 +69,7 @@
     {
       "id": "ink-paper",
       "name": "水墨纸本",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "description": "宣纸、淡墨山水与朱砂强调色",
       "author": "Nanuk Team",
       "license": "CC BY-NC 4.0",
