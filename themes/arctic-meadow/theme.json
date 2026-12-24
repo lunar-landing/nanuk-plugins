@@ -1,7 +1,7 @@
 {
   "id": "arctic-meadow",
   "name": "北境绿野",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "手绘动画风的北境草原、远山与夏日云层",
   "author": "Nanuk Team",
   "minNanukVersion": "0.4.1",
@@ -18,16 +18,16 @@
     "backgroundMime": "image/png"
   },
   "colors": {
-    "window": "#dff1ef",
-    "sidebar": "#b9d79a",
-    "surface": "rgba(247, 252, 239, 0.88)",
-    "text": "#214338",
-    "muted": "#55796d",
-    "border": "#9fc6a2",
-    "accent": "#4f9280",
+    "window": "#e7eee5",
+    "sidebar": "#d9e3d4",
+    "surface": "rgba(249, 248, 241, 0.94)",
+    "text": "#263a35",
+    "muted": "#687b72",
+    "border": "#c5d1c6",
+    "accent": "#6d9278",
     "accentInk": "#ffffff",
-    "input": "rgba(247, 252, 239, 0.82)",
-    "hover": "rgba(185, 215, 154, 0.55)",
-    "active": "rgba(143, 189, 120, 0.55)"
+    "input": "rgba(249, 248, 241, 0.96)",
+    "hover": "rgba(205, 220, 205, 0.68)",
+    "active": "rgba(176, 202, 180, 0.68)"
   }
 }
