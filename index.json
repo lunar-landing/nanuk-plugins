@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T09:07:02.950Z",
+  "updatedAt": "2026-12-24T09:36:16.9455620Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -55,6 +55,18 @@
   ],
   "themes": [
     {
+      "id": "arctic-meadow",
+      "name": "北境绿野",
+      "version": "1.0.0",
+      "description": "手绘动画风的北境草原、远山与夏日云层",
+      "author": "Nanuk Team",
+      "license": "CC BY-NC 4.0",
+      "minNanukVersion": "0.4.1",
+      "path": "themes/arctic-meadow",
+      "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/themes/arctic-meadow/preview.png",
+      "downloadUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/themes/arctic-meadow/theme.json"
+    },
+    {
       "id": "ink-paper",
       "name": "水墨纸本",
       "version": "1.2.0",
@@ -68,3 +80,4 @@
     }
   ]
 }
+
