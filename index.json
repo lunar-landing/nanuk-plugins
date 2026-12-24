@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-24T08:45:00Z",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-24T08:53:32.819Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -51,20 +51,6 @@
       "license": "MIT",
       "source": "https://github.com/legeling/awesome-codex-pet/tree/14a05d3e525cd5ee0fc70ada5db524829959114a/pets/diandian--lllucasxu",
       "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/pets/diandian/idle.webp"
-    }
-  ],
-  "themes": [
-    {
-      "id": "ink-paper",
-      "name": "水墨纸本",
-      "version": "1.2.0",
-      "description": "宣纸、淡墨山水与朱砂强调色",
-      "author": "Nanuk Team",
-      "license": "CC BY-NC 4.0",
-      "minNanukVersion": "0.4.1",
-      "path": "themes/ink-paper",
-      "previewUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/themes/ink-paper/preview.png",
-      "downloadUrl": "https://raw.githubusercontent.com/lunar-landing/nanuk-resources/main/themes/ink-paper/theme.json"
     }
   ]
 }
