@@ -7,7 +7,7 @@ const { zipSync } = require('fflate')
 const repo = process.env.GITHUB_REPOSITORY || 'lunar-landing/nanuk-resources'
 const publish = process.argv.includes('--publish')
 const gh = (...args) => execFileSync('gh', args, {encoding:'utf8'})
-const index = { schemaVersion:1, updatedAt:new Date().toISOString(), plugins:[], pets:[] }
+const index = { schemaVersion:1, updatedAt:new Date().toISOString(), plugins:[], pets:[], themes:[] }
 const artifacts = []
 const valid = s => typeof s === 'string' && /^[a-z0-9-]{1,64}$/.test(s) && !/^(con|prn|aux|nul|com\d|lpt\d)$/.test(s)
 const sha = data => createHash('sha256').update(data).digest('hex')
@@ -97,6 +97,30 @@ for (const type of ['plugin','pet']) {
     addListing(type, row)
     index[type+'s'].push(row)
     artifacts.push({filename,row})
+  }
+}
+
+// Themes are published as signed manifest packages. Their assets stay in the
+// repository and the generated catalog exposes stable raw URLs for the client.
+if (fs.existsSync('themes')) {
+  for (const id of fs.readdirSync('themes').sort()) {
+    assert(valid(id), id)
+    const dir = 'themes/' + id
+    const files = filesIn(dir, { packageRoot: true })
+    const theme = JSON.parse(files['theme.json'])
+    assert(theme.id === id && theme.type === 'theme')
+    assert(typeof theme.name === 'string' && theme.name.trim())
+    assert(typeof theme.version === 'string' && /^(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}$/.test(theme.version))
+    assert(theme.assets && typeof theme.assets.preview === 'string' && typeof theme.assets.background === 'string')
+    assert(files[theme.assets.preview] && files[theme.assets.background])
+    index.themes.push({
+      id, name: theme.name, version: theme.version,
+      description: theme.description || '', author: theme.author || '',
+      license: theme.license || '', minNanukVersion: theme.minNanukVersion || '',
+      path: dir,
+      previewUrl: 'https://raw.githubusercontent.com/' + repo + '/main/' + dir + '/' + theme.assets.preview,
+      downloadUrl: 'https://raw.githubusercontent.com/' + repo + '/main/' + dir + '/theme.json'
+    })
   }
 }
 if(publish) {
