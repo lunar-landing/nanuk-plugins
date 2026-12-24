@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T11:21:23.324Z",
+  "updatedAt": "2026-12-24T17:17:25.577Z",
   "plugins": [
     {
       "id": "hello-view",
@@ -58,7 +58,7 @@
       "id": "arctic-meadow",
       "name": "北境绿野",
       "version": "1.0.5",
-      "description": "手绘动画风的北境草原、远山与夏日云层，采用柔和鼠尾草与米白配色",
+      "description": "手绘动画风的北境草原、远山与夏日云层",
       "author": "Nanuk Team",
       "license": "CC BY-NC 4.0",
       "minNanukVersion": "0.4.1",
